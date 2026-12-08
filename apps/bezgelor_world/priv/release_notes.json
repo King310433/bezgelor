@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-09",
+    "title": "Less lag in busy Alizar zones",
+    "improved": [
+      {
+        "text": "Busy spots in Alizar, such as Celestion's quest hubs, lag far less: the server no longer looks at every creature on the continent to find those near a player or an ability.",
+        "credit": "Community contribution"
+      }
+    ]
+  },
+  {
     "version": "1.1.5",
     "date": "2026-12-08",
     "title": "Fall damage, Protogames Academy and Stormtalon's Lair bosses, Crafting Voucher turn-ins, lighter busy zones, and community fixes",

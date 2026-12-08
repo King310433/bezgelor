@@ -5,6 +5,12 @@
 What changed in Bezgelor and in the Field Kit add-on, release by release, newest first. The Field
 Kit's News tab and the `/c news` command in the game show the latest of these.
 
+## 2026-12-09: Less lag in busy Alizar zones
+
+### ⬆️ Improvements
+
+- Busy spots in Alizar, such as Celestion's quest hubs, lag far less: the server no longer looks at every creature on the continent to find those near a player or an ability. (Community contribution)
+
 ## 2026-12-08: 1.1.5: Fall damage, Protogames Academy and Stormtalon's Lair bosses, Crafting Voucher turn-ins, lighter busy zones, and community fixes
 
 ### ✨ New Features
