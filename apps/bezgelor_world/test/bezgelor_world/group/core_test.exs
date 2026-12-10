@@ -200,6 +200,7 @@ defmodule BezgelorWorld.Group.CoreTest do
       {s, out} = Core.request_join(s, @a, "Dom", 0)
 
       assert [%ServerGroupRequestJoinResult{result: 22}] = sent(out, @a, ServerGroupRequestJoinResult)
+
       assert sent(out, @d, ServerGroupInviteReceived) == []
       assert Core.group_of(s, @a) == nil
       assert Core.group_of(s, @d) == nil
@@ -426,6 +427,28 @@ defmodule BezgelorWorld.Group.CoreTest do
              sent(out, @a, ServerGroupUpdatePlayerRealm)
 
     assert sent(out, @b, ServerGroupJoin) == []
+  end
+
+  test "a reported race and sex (a stylist's change) update the record and send nothing" do
+    s = group_of_two()
+    {s, _} = Core.flush(s)
+    {s, []} = Core.flush(s)
+    p = s.players[@b]
+
+    {s, []} =
+      Core.report(s, @b, %{
+        race: 3,
+        sex: 1,
+        level: p[:level],
+        health: p[:health],
+        health_max: p[:health_max],
+        position: p[:position],
+        world_id: p[:world_id],
+        world_zone_id: p[:world_zone_id]
+      })
+
+    assert {s.players[@b].race, s.players[@b].sex} == {3, 1}
+    assert {_s, []} = Core.flush(s)
   end
 
   test "reported changes go out at the next flush" do

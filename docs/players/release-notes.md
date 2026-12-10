@@ -5,6 +5,16 @@
 What changed in Bezgelor and in the Field Kit add-on, release by release, newest first. The Field
 Kit's News tab and the `/c news` command in the game show the latest of these.
 
+## 2026-12-10: Stylists change your look
+
+### ✨ New Features
+
+- Stylists work: talk to a Protostar Appearance Modificator to change your hair, face, skin, markings, body type and face sliders for credits. A new race or sex costs service tokens and returns you to character select. (Community contribution)
+
+### 🔧 Fixes
+
+- Stylists opened a shop selling bags instead of the appearance window.
+
 ## 2026-12-09: 1.2.0: OmniBits from kills, Esper fixes, /c idea, less server work in busy places, Forgot password, and many quest fixes
 
 ### ✨ New Features

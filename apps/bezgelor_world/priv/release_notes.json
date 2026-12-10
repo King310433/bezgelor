@@ -1,5 +1,18 @@
 [
   {
+    "date": "2026-12-10",
+    "title": "Stylists change your look",
+    "new": [
+      {
+        "text": "Stylists work: talk to a Protostar Appearance Modificator to change your hair, face, skin, markings, body type and face sliders for credits. A new race or sex costs service tokens and returns you to character select.",
+        "credit": "Community contribution"
+      }
+    ],
+    "fixed": [
+      "Stylists opened a shop selling bags instead of the appearance window."
+    ]
+  },
+  {
     "version": "1.2.0",
     "date": "2026-12-09",
     "title": "OmniBits from kills, Esper fixes, /c idea, less server work in busy places, Forgot password, and many quest fixes",

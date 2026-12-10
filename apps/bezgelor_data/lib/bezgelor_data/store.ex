@@ -217,6 +217,9 @@ defmodule BezgelorData.Store do
     :character_creations,
     # Character customization (label/value -> slot/displayId mapping)
     :character_customizations,
+    # The stylist's prices and label factions (CharacterCustomizationSelection, -Label)
+    :customization_selections,
+    :customization_labels,
     # Item display source entries (for level-scaled item visuals)
     :item_display_sources,
     # Patrol paths for creature movement
@@ -2491,6 +2494,33 @@ defmodule BezgelorData.Store do
     |> Enum.uniq_by(fn %{slot: slot} -> slot end)
   end
 
+  @doc "The CharacterCustomization rows of a race and sex (race 0: the rows every race shares)."
+  @spec customization_rows(non_neg_integer(), non_neg_integer()) :: [map()]
+  def customization_rows(race, sex), do: get_customizations_for_race_sex(race, sex)
+
+  @doc """
+  The price row of a customization label and value (CharacterCustomizationSelection):
+  `{:ok, %{cost: credits, ...}}`, or `:error` when the pair has none. Row 1 is left out,
+  as the client leaves it out.
+  """
+  @spec customization_selection(non_neg_integer(), non_neg_integer()) :: {:ok, map()} | :error
+  def customization_selection(label, value) do
+    Enum.find_value(list(:customization_selections), :error, fn
+      %{id: 1} -> nil
+      %{characterCustomizationLabelId: ^label, value: ^value} = row -> {:ok, row}
+      _ -> nil
+    end)
+  end
+
+  @doc "The Faction2 id a customization label belongs to (0: every faction; CharacterCustomizationLabel)."
+  @spec customization_label_faction(non_neg_integer()) :: non_neg_integer()
+  def customization_label_faction(label) do
+    case get(:customization_labels, label) do
+      {:ok, %{faction2Id: faction}} when is_integer(faction) -> faction
+      _ -> 0
+    end
+  end
+
   @doc """
   The customization values a race and sex can wear, by label: every value that an
   enabled CharacterCustomization row of the race and sex (or of race 0, the rows
@@ -3378,6 +3408,16 @@ defmodule BezgelorData.Store do
         load_client_table(:spell4_cc_conditions, "Spell4CCConditions.json", "spell4ccconditions")
       end,
       fn -> load_client_table(:game_formulas, "GameFormula.json", "gameformula") end,
+      fn ->
+        load_client_table(
+          :customization_selections,
+          "CharacterCustomizationSelection.json",
+          "charactercustomizationselection"
+        )
+      end,
+      fn ->
+        load_client_table(:customization_labels, "CharacterCustomizationLabel.json", "charactercustomizationlabel")
+      end,
       fn -> load_client_table(:unit_properties, "UnitProperty2.json", "unitproperty2") end,
       fn -> load_client_table(:factions2, "Faction2.json", "faction2") end,
       fn ->

@@ -1366,6 +1366,18 @@ TABLE_CONFIG = {
         'key': 'charactercustomization',
         'raw': True
     },
+    # The stylist's prices (ClientCharacterAppearanceChange): the cost of each label and
+    # value, and the faction a label belongs to.
+    'CharacterCustomizationSelection.tbl': {
+        'output': 'CharacterCustomizationSelection.json',
+        'key': 'charactercustomizationselection',
+        'raw': True
+    },
+    'CharacterCustomizationLabel.tbl': {
+        'output': 'CharacterCustomizationLabel.json',
+        'key': 'charactercustomizationlabel',
+        'raw': True
+    },
     'Creature2Affiliation.tbl': {
         'output': 'creature_affiliations.json',
         'key': 'creature2affiliation',

@@ -49,6 +49,7 @@ defmodule BezgelorWorld.HandlerRegistration do
     SocialHandler,
     StorefrontHandler,
     StuckHandler,
+    StylistHandler,
     SpecHandler,
     TaxiHandler,
     TradeHandler,
@@ -307,6 +308,7 @@ defmodule BezgelorWorld.HandlerRegistration do
     {:client_reward_rotations_request_update, RewardHandler.RotationsRequest},
     {:client_daily_login_rewards_request, RewardHandler.DailyRequest},
     # Costumes (NexusForever Handler/Costume; BezgelorWorld.Appearance.Costumes)
+    {:client_character_appearance_change, StylistHandler},
     {:client_costume_save, CostumeHandler.Save},
     {:client_costume_set, CostumeHandler.Set},
     {:client_costume_item_unlock, CostumeHandler.Unlock},

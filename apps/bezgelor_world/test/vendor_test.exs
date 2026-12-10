@@ -351,6 +351,22 @@ defmodule BezgelorWorld.VendorTest do
       assert Vendor.offered?(29_067)
     end
 
+    test "a stylist with only a guessed stock is not a vendor, so the client opens its appearance window" do
+      # The seven "Protostar Appearance Modificator" rows of the vendor tables (vendor type
+      # stylist, Creature2 activationFlags 0x1000) and their guessed list of bags.
+      for id <- [51_913, 51_914, 65_347, 65_351, 65_465, 71_501, 71_502] do
+        assert {:ok, _} = BezgelorData.Store.get_vendor_by_creature(id)
+
+        assert {:ok, %{provenance: "guess", items: [_ | _]}} =
+                 BezgelorData.Store.get_vendor_inventory_for_creature(id)
+
+        assert Vendor.stylist?(id)
+        refute Vendor.offered?(id), "stylist #{id} is offered as a vendor"
+      end
+
+      refute Vendor.stylist?(@mazzu)
+    end
+
     test "a creature that is no vendor is not offered" do
       refute Vendor.offered?(25_992)
       refute Vendor.offered?(999_999_999)

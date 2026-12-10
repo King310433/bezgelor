@@ -6505,6 +6505,38 @@ Research and evidence: `docs/research/2026-10-11-social.md`. Tunables are
   about which option to change; how the client comes to send such values (its
   appearance codes are one way in) is not traced. Where:
   `BezgelorProtocol.Customization`. Status: designed, NF deviation.
+- **A stylist is not a vendor unless its stock is known.** The seven Protostar Appearance
+  Modificators (Creature2 activationFlags 0x1000) are in the vendor tables with a `guess` list
+  of bags; offered as vendors, they opened that shop instead of the client's appearance
+  window. Where: `vendor.ex` `offered?/1`, `stylist?/1`. Status: designed.
+- **A look saved at a stylist is checked beyond NexusForever's checks:** the player must be at a
+  stylist (the last unit it interacted with, of any interaction type, is a stylist within GameFormula 237's
+  reach; a close with unit 0 keeps it; NexusForever leaves this as a to-do); the same limits as
+  creation (at most 15 pairs, 63 bones, each in [-10, 10], no label twice); a changed value
+  must be one the race and sex can wear; a new race or sex is a body character creation
+  offers (an enabled CharacterCreation row of the faction, race, sex and class; Chua are men only); a new race or sex is paid in service
+  tokens only (NexusForever prices it in tokens but also accepts credits, where it costs only
+  the changed labels); a look with nothing changed is not saved; with the same race and sex, a label the character
+  has must stay (the client sends the labels of its race and sex, the set it was created with); a value counts as one the race
+  and sex can wear when an enabled row of the race and sex names it (race 0's rows only for a label the race has none of:
+  skin color 8 is in a race 0 facial-hair row but in no Human man's skin row, and gives no skin); a look must keep head and
+  body skin, eyes, hair and body type (ItemSlots 24, 25, 26, 28, 70; a few value pairs have no row for one, such as a Draken
+  man's face 7 with eye color 7); a value the character already
+  has is kept even without a price row. A payment taken for a look that is then not stored is
+  given back. No ServerCharacterAppearanceResult is sent (NexusForever sends none; the client's
+  window does not listen for its event). Where: `appearance/stylist.ex`. Status: designed, NF
+  deviation.
+- **After a race or sex change at a stylist the player goes back to character select.** A
+  centre-screen notice and chat line (ServerRealmBroadcast, tier Medium) say why ("Your new look
+  is saved. Returning to character select to update your character..."), and 5 seconds later
+  (`Stylist.relog_ms/0`, `config :bezgelor_world, :stylist_relog_ms`) the player leaves the world
+  as with a logout whose countdown has run (ServerLogout, `requested` 1). The client's TargetFrame
+  hands the player's own unit-frame portrait its unit only when the interface loads
+  (CharacterCreated); the portrait follows a new race or sex live only until the player's first
+  world change after loading (a house, an instance, another continent), and keeps the old body
+  after one until `/reloadui` or a relog (reproduced in the client every time); retail most likely
+  had that quirk. Chosen with the project owner. A logout the player starts or cancels in the
+  meantime replaces it. Where: `appearance/stylist.ex`, `appearance/session.ex`. Status: designed.
 - **Character slots: 2 plus the BaseCharacterSlots entitlement (12), counted against the
   realm's characters.** A Signature account is sent the entitlement's maxCount (12, so 14
   slots, the client's own maximum: RewardPropertyPremiumModifier rows 117 and 118); a stored

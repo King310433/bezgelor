@@ -404,6 +404,15 @@ defmodule BezgelorWorld.Zone.Instance do
     GenServer.cast(via_tuple(zone_id, instance_id), {:refresh_visuals, guid})
   end
 
+  @doc """
+  A player saved a new look at a stylist (`BezgelorWorld.Appearance.Stylist`): `character`
+  is the stored character with its new race, sex and appearance.
+  """
+  @spec appearance_changed({non_neg_integer(), instance_id()}, non_neg_integer(), map()) :: :ok
+  def appearance_changed({zone_id, instance_id}, guid, character) do
+    GenServer.cast(via_tuple(zone_id, instance_id), {:appearance_changed, guid, character})
+  end
+
   @doc "A player selected a target (ClientEntitySelect); 0 clears it."
   @spec set_target({non_neg_integer(), instance_id()}, non_neg_integer(), non_neg_integer()) ::
           :ok
@@ -1812,6 +1821,10 @@ defmodule BezgelorWorld.Zone.Instance do
   @impl true
   def handle_cast({:refresh_visuals, guid}, state),
     do: {:noreply, BezgelorWorld.EquipmentRefresh.refresh_visuals(state, guid)}
+
+  @impl true
+  def handle_cast({:appearance_changed, guid, character}, state),
+    do: {:noreply, BezgelorWorld.EquipmentRefresh.appearance_changed(state, guid, character)}
 
   @impl true
   def handle_cast({:change_vital, guid, vital, delta}, state),

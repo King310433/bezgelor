@@ -326,21 +326,59 @@ defmodule BezgelorWorld.Vendor do
   bankers, auctioneers, brokers, CREDD) with an empty stock; flagged as vendors, they offered
   "Vendor" first, so using one opened an empty shop instead of its own window (production
   report 767: "Using the bank gives a traders view and not the bank tab"). A service NPC that
-  does sell something (a stylist, an ability trainer) stays a vendor.
+  does sell something (an ability trainer) stays a vendor.
+
+  A stylist (activation 0x1000, the client's appearance change window; the seven
+  "Protostar Appearance Modificator" rows of the vendor tables) is not a vendor unless its
+  stock is known (an entity vendor list, or one of `reference` or `derived` provenance). The
+  vendor tables give it only a `guess` list of bags, chosen by its vendor type, so offered as
+  a vendor it opened that shop instead of the appearance window.
   """
   @spec offered?(non_neg_integer()) :: boolean()
   def offered?(creature_id) do
     match?({:ok, _}, Store.get_vendor_by_creature(creature_id)) and
-      not (service_npc?(creature_id) and nothing_to_sell?(creature_id))
+      not (service_npc?(creature_id) and nothing_to_sell?(creature_id)) and
+      not (stylist?(creature_id) and not known_stock?(creature_id))
   rescue
     # (the tables not loaded)
     ArgumentError -> false
+  end
+
+  # Creature2 activationFlags 0x1000: the appearance change (stylist) activation.
+  @stylist_activation 0x1000
+
+  @doc "Whether `creature_id` is a stylist (Creature2 activationFlags 0x1000)."
+  @spec stylist?(non_neg_integer()) :: boolean()
+  def stylist?(creature_id) do
+    case Store.get_creature_full(creature_id) do
+      {:ok, %{activationFlags: flags}} when is_integer(flags) ->
+        Bitwise.band(flags, @stylist_activation) != 0
+
+      _ ->
+        false
+    end
   end
 
   defp service_npc?(creature_id) do
     case Store.get_creature_full(creature_id) do
       {:ok, %{activationFlags: flags}} when is_integer(flags) -> flags != 0
       _ -> false
+    end
+  end
+
+  # A stock taken from a source (an entity vendor list, or a `reference` or `derived` list),
+  # not one guessed from the vendor's type.
+  defp known_stock?(creature_id) do
+    case Store.get_entity_vendor(creature_id) do
+      {:ok, %{items: [_ | _]}} ->
+        true
+
+      _ ->
+        match?(
+          {:ok, %{provenance: provenance, items: [_ | _]}}
+          when provenance in ["reference", "derived"],
+          Store.get_vendor_inventory_for_creature(creature_id)
+        )
     end
   end
 
