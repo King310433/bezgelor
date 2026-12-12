@@ -5,14 +5,6 @@
 What changed in Bezgelor and in the Field Kit add-on, release by release, newest first. The Field
 Kit's News tab and the `/c news` command in the game show the latest of these.
 
-## 2026-12-12: Mail account-bound items to your other characters
-
-### 🔧 Fixes
-
-**Everyone**
-
-- Account-bound items, such as AMPs and tier gear, can now be mailed to your other characters. They stay bound, and other accounts still can't receive them. (Community contribution)
-
 ## 2026-12-10: 1.2.1: Protogames Academy rebuilt: Super-Invulnotron and Seek-N-Slaughter reworked, Everstar Grove brought to life, a Discovery Stash, and 110 fixes
 
 ### ✨ New Features

@@ -1,16 +1,5 @@
 [
   {
-    "date": "2026-12-12",
-    "title": "Mail account-bound items to your other characters",
-    "fixed": [
-      {
-        "text": "Account-bound items, such as AMPs and tier gear, can now be mailed to your other characters. They stay bound, and other accounts still can't receive them.",
-        "group": "Everyone",
-        "credit": "Community contribution"
-      }
-    ]
-  },
-  {
     "version": "1.2.1",
     "date": "2026-12-10",
     "title": "Protogames Academy rebuilt: Super-Invulnotron and Seek-N-Slaughter reworked, Everstar Grove brought to life, a Discovery Stash, and 110 fixes",
