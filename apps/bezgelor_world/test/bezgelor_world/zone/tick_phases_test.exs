@@ -376,6 +376,16 @@ defmodule BezgelorWorld.Zone.TickPhasesTest do
       end
     end
 
+    test "a threshold that isn't a whole number of ms keeps the default" do
+      for typo <- [2.5, "10000", -1, :ten] do
+        Application.put_env(:bezgelor_world, :zone_slow_tick_ms, typo)
+        assert TickPhases.threshold_us() == 40_000, inspect(typo)
+      end
+
+      Application.put_env(:bezgelor_world, :zone_slow_tick_ms, nil)
+      assert TickPhases.threshold_us() == nil
+    end
+
     test "a time between lines that isn't a whole number of ms keeps the default" do
       for typo <- [2.5, "10000", -1, :ten] do
         Application.put_env(:bezgelor_world, :zone_slow_tick_log_every_ms, typo)

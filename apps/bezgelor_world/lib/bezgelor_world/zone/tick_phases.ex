@@ -80,12 +80,16 @@ defmodule BezgelorWorld.Zone.TickPhases do
   def threshold_ms,
     do: Application.get_env(:bezgelor_world, :zone_slow_tick_ms, @default_threshold_ms)
 
-  @doc "The threshold in microseconds, as the zone keeps it; nil when off."
+  @doc """
+  The threshold in microseconds, as the zone keeps it; nil when off. A value that is not a whole number
+  of ms (a typo in `Application.put_env/3`) keeps the default, 40 ms, so it can't turn the log off.
+  """
   @spec threshold_us() :: non_neg_integer() | nil
   def threshold_us do
     case threshold_ms() do
+      nil -> nil
       ms when is_integer(ms) and ms >= 0 -> ms * 1_000
-      _ -> nil
+      _ -> @default_threshold_ms * 1_000
     end
   end
 
